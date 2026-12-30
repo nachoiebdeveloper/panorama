@@ -1,0 +1,49 @@
+name: Actualizar datos y publicar
+on:
+  schedule:
+    # GitHub usa hora UTC. Con las dos, siempre hay una a las 22:00 de España:
+    - cron: "0 20 * * *"    # 22:00 en verano (21:00 en invierno)
+    - cron: "0 21 * * *"    # 22:00 en invierno (23:00 en verano)
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.web.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Descargar datos oficiales
+        run: python scripts/actualizar.py
+        continue-on-error: true
+      - name: Guardar los datos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/data.js
+          git diff --cached --quiet || (git commit -m "Actualizar datos" && git push)
+      - name: Preparar la web
+        run: |
+          # Cada app en su carpeta: si una estuviera dentro de la otra, el móvil podría no dejar instalar las dos.
+          mkdir -p _web/macro
+          cp portada.html _web/index.html
+          cp -r index.html app.css charts.js probabilidades.js panorama.js app.js sw.js manifest.webmanifest icons data _web/macro/
+          cp -r bolsa1 _web/
+          cp data/data.js _web/bolsa1/data/data.js
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _web
+      - id: web
+        uses: actions/deploy-pages@v5
