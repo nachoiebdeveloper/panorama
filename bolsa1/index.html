@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>bolsa1</title>
+<meta name="claude:search" content="Panel de economía y bolsa en español. Muestra gráficos históricos de tipos de interés, liquidez, deuda, inflación, oro por países, beneficios, bono, paro, crédito, VIX y dólar, con explicaciones sencillas. Un botón genera una tabla de avisos de caídas de la bolsa. Tablas, tarjetas y líneas, en claro y oscuro.">
+<meta name="description" content="Tipos de interés, liquidez, deuda, inflación, oro y lo que mueve la bolsa, con datos oficiales y explicados.">
+<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>bolsa1</h1>
+    <p id="estado" class="muted"></p>
+  </div>
+  <button id="generar" class="primary">Generar panorama</button>
+</header>
+<p id="aviso" class="aviso" hidden></p>
+<main>
+  <section id="kpis" class="kpis" aria-label="Últimos datos"></section>
+  <section id="panorama" class="panorama" tabindex="-1" aria-label="Panorama" hidden></section>
+  <div class="filtro" role="group" aria-label="Periodo de los gráficos">
+    <span class="muted">Periodo</span><span id="rangos" class="seg"></span>
+  </div>
+  <section id="graficos" class="grid"></section>
+</main>
+<footer class="muted">
+  <p>Fuentes: Reserva Federal, Oficina de Estadísticas Laborales, Oficina de Análisis Económico, Moody’s y Cboe (vía FRED), Tesoro de EE. UU., Eurostat y Fondo Monetario Internacional.</p>
+  <p>Información general y educativa. No es asesoramiento financiero ni una recomendación de compra o venta.</p>
+</footer>
+<div id="tip" class="tip" hidden></div>
+<script src="data/data.js"></script>
+<script src="charts.js"></script>
+<script src="panorama.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
