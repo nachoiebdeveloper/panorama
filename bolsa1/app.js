@@ -252,7 +252,7 @@ function kpis() {
 }
 
 if (!M) {
-  $("aviso").hidden = false; $("aviso").textContent = "No se han podido cargar los datos. Comprueba la conexión y recarga la página."; $("generar").disabled = true;
+  $("aviso").hidden = false; $("aviso").textContent = "No se han podido cargar los datos. Comprueba la conexión y recarga la página.";
 } else {
   const act = new Date(M.actualizado), horas = (Date.now() - act) / 36e5;
   $("estado").textContent = "Datos comprobados el " + act.toLocaleString("es-ES", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
@@ -264,7 +264,6 @@ if (!M) {
   if (av.length) { $("aviso").hidden = false; $("aviso").textContent = av.join(" "); }
   EFECTOS = ahora(analizar(M));
   kpis(); senal(); dibujar();
-  $("generar").onclick = () => { const p = $("panorama"); pintarPanorama(p, M); p.hidden = false; p.focus({ preventScroll: true }); p.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
   let ancho = innerWidth, espera;
   addEventListener("resize", () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = setTimeout(() => tarjetas.forEach(t => t.pintar()), 120); });
   addEventListener("scroll", () => { $("tip").hidden = true; }, { passive: true });
